@@ -19,7 +19,7 @@
   document.body.dataset.galleryType=activeType;
   const activeLink=document.querySelector(`#siteNav a[href="gallery.html?type=${activeType}"]`);
   if(activeLink){activeLink.classList.add('active');activeLink.setAttribute('aria-current','page')}
-  document.title=`${cfg.title}｜梦玉的能力网站`;
+  document.title=`${cfg.title}｜OPC能力岛`;
   document.querySelector('#galleryTitle').textContent=cfg.title;
   document.querySelector('#galleryKicker').textContent=cfg.kicker||'';
   document.querySelector('#galleryDescription').textContent=cfg.description||'';

@@ -1,0 +1,25 @@
+{
+  "p01": [
+    "assets/comic/styles/p01/segments-r3/segment-01.png",
+    "assets/comic/styles/p01/segments-r3/segment-02.png",
+    "assets/comic/styles/p01/segments-r3/segment-03.png"
+  ],
+  "p02": [
+    "assets/comic/styles/p02/segments-r3/segment-01.png",
+    "assets/comic/styles/p02/segments-r3/segment-02.png",
+    "assets/comic/styles/p02/segments-r3/segment-03.png"
+  ],
+  "p04": [
+    "assets/comic/styles/p04/segments-r3/segment-01.png",
+    "assets/comic/styles/p04/segments-r3/segment-02.png",
+    "assets/comic/styles/p04/segments-r3/segment-03.png"
+  ],
+  "p05": [
+    "assets/comic/styles/p05/segments-r3/segment-01.png",
+    "assets/comic/styles/p05/segments-r3/segment-02.png"
+  ],
+  "p06": [
+    "assets/comic/styles/p06/segments-r3/segment-01.png",
+    "assets/comic/styles/p06/segments-r3/segment-02.png"
+  ]
+}

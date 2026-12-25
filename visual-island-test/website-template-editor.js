@@ -7,7 +7,7 @@
  const selection=()=>({paletteId:selected,overrides:adjustments[selected]||{}});
  const current=()=>T.palette(t,selection());
  try{const old=session.entry?.data;if(old&&old.templateId===t.id&&old.version===t.version){selected=T.palette(t,old.paletteId).id;for(const p of [...t.palettes,...t.legacyPalettes,...t.archivedPalettes]){const clean=T.cleanOverrides(t,p.id,old.colorOverrides?.[p.id]);if(Object.keys(clean).length)adjustments[p.id]=clean}saved=true}}catch{}
- $('#templateName').textContent=t.name+' · 配色微调';document.title=t.name+'配色微调｜梦玉的能力网站';$('#backCatalog').href='website-templates.html#template-'+t.id;
+ $('#templateName').textContent=t.name+' · 配色微调';document.title=t.name+'配色微调｜OPC能力岛';$('#backCatalog').href='website-templates.html#template-'+t.id;
  $('#editorPage').innerHTML=t.pages.map(([f,label])=>`<option value="${f}">${label}</option>`).join('');
  const card=(p,note=p.note)=>`<button class="color-choice" data-palette="${p.id}" aria-pressed="false"><span class="palette-strip">${p.colors.map(c=>`<i style="background:${c}"></i>`).join('')}</span><b>${p.name}</b><small>${note}</small></button>`;
  $('#originalOptions').innerHTML=card(T.palette(t,'original'),'模板原配色 · 与模板库样张一致');

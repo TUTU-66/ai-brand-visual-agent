@@ -1,5 +1,5 @@
 /* W031: expose the existing account-owned save actions, never invent another store. */
-(()=>{'use strict';const isWechat=location.pathname.endsWith('/ai-brand-visual-agent/visual-island-test/wechat-template-editor.html'),isWebsite=location.pathname.endsWith('/ai-brand-visual-agent/visual-island-test/website-template-editor.html'),isPalette=location.pathname.endsWith('/ai-brand-visual-agent/visual-island-test/palette.html');const target=document.querySelector(isWechat?'#saveBtn':isWebsite?'#saveColors':isPalette?'#saveBtn':'#saveProject');if(!target)return;
+(()=>{'use strict';const isWechat=location.pathname.endsWith('/wechat-template-editor.html'),isWebsite=location.pathname.endsWith('/website-template-editor.html'),isPalette=location.pathname.endsWith('/palette.html');const target=document.querySelector(isWechat?'#saveBtn':isWebsite?'#saveColors':isPalette?'#saveBtn':'#saveProject');if(!target)return;
 target.classList.add('tool-save-primary');target.title='保存到当前账户在此浏览器的我的资产，可稍后继续编辑';
 const link=document.createElement('a');link.className='tool-assets-link';link.href='space.html';link.textContent='我的资产';link.title='查看已保存的项目并继续编辑';target.after(link);
 if(!isWechat)return;

@@ -35,7 +35,7 @@ try{
  const resolved=R.normalize(profile.settings),compiled=compile(rendered.html,project?{source:fs.readFileSync(path.join(__dirname,'project-adapter.js'),'utf8'),id:R.ID,project}:null),outDir=path.dirname(output),cal=useCalibration;
  const fragment=compiled.fragment;
  if(/<!doctype|<\/?(?:html|head|body|script|style|nav|iframe)\b/i.test(fragment))throw Error('正文身份检查失败');
- const preview='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公众号正文预览</title><style>html,body{margin:0;padding:0;background:#eee}#article{margin:0 auto!important}</style></head><body>'+fragment+'</body></html>';
+ const preview='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>公众号正文预览</title><style>html,body{margin:0;background:#eee}iframe{display:block;width:100%;min-height:100vh;border:0;background:#fff}</style></head><body><iframe src="article-fragment.html" title="公众号正文片段" onload="try{this.style.height=this.contentDocument.documentElement.scrollHeight+\'px\'}catch(e){}"></iframe></body></html>';
  const hash=s=>crypto.createHash('sha256').update(s).digest('hex');
  const report={schema:'mengyu-wechat-render-report/v1',templateId:R.ID,configHash:hash(fs.readFileSync(profilePath)),configHashMethod:'SHA-256 of profile file bytes',settingsHash:hash(JSON.stringify(resolved)),resolvedSettings:resolved,colorRoles:R.profile(resolved).colorRoles,
   usedComponents:compiled.components,rendered:{width:compiled.width,titleSize:compiled.titleSize,titleWeight:compiled.titleWeight,chapters:compiled.chapterSignatures,endingPresent:compiled.endingPresent,qrCount:compiled.qrCount},

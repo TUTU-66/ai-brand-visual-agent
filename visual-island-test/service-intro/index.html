@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>品牌视觉与内容服务概览</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: dark;
+  font: 16px/1.65 Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #f1eff5;
+  background: #08080a;
+  --muted: #bab3c4;
+  --accent: #c8b5ff;
+  --line: #2b2634;
+}
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; cursor: pointer; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+h1, h2, h3, p, figure, dl, dd { margin: 0; }
+.shell { max-width: 1720px; margin-inline: auto; padding-inline: clamp(18px, 4vw, 72px); }
+.page-header { display: flex; justify-content: space-between; align-items: center; gap: 18px; padding-block: 23px; border-bottom: 1px solid var(--line); }
+.page-header p { color: var(--muted); font-size: 15px; }
+.page-header nav { display: flex; gap: 24px; font-size: 15px; }
+.page-header a:hover, .section-nav a:hover { color: var(--accent); }
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 56px; align-items: end; padding-block: clamp(32px, 5vw, 70px) 32px; }
+.hero h1 { font-size: clamp(29px, 3.1vw, 46px); font-weight: 500; line-height: 1.2; letter-spacing: -.025em; }
+.hero p { max-width: 34em; color: #d0cad8; font-size: 17px; }
+.section-nav { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 30px; color: var(--muted); font-size: 15px; }
+.section-nav a { padding-block: 6px; }
+.fee-note { margin: -4px 0 24px; padding: 12px 0; color: var(--muted); font-size: 15px; }
+.fee-note strong { color: var(--accent); font-weight: 500; }
+.service { display: grid; grid-template-columns: minmax(240px, .91fr) minmax(0, 2.65fr); gap: 25px clamp(28px, 4vw, 64px); padding-block: clamp(26px, 3.8vw, 50px); border-top: 1px solid var(--line); scroll-margin-top: 18px; }
+.service h2 { color: var(--accent); font-size: clamp(21px, 1.8vw, 27px); font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.service-intro { margin-top: 12px; color: #eeeaf3; }
+.service-includes { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.service-prices { display: grid; gap: 5px; margin-top: 20px; }
+.service-prices > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.service-prices dt { color: var(--muted); font-size: 15px; }
+.service-prices dd { color: #e2d6ff; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.service-note { margin-top: 10px; color: var(--muted); font-size: 15px; }
+.service-text-only .service-copy { grid-column: 1 / -1; max-width: 56em; }
+.service-text-only .service-prices { max-width: 32em; }
+.brand-references { display: flex; flex-wrap: wrap; gap: 12px 30px; margin-bottom: 22px; color: #e4dcee; font-size: 19px; }
+.service-examples { min-width: 0; }
+.examples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); align-content: start; }
+.examples:has(> .example:only-child) { grid-template-columns: minmax(0, 320px); }
+.examples:has(> .example:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.example { min-width: 0; }
+.case-art { display: block; width: 100%; height: clamp(170px, 16vw, 265px); overflow: hidden; border: 1px solid #ffffff0b; padding: 0; background: #101014; }
+.case-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.case-art.mark { padding: 26px; background: transparent; }
+.case-art.portrait, .case-art.product { height: clamp(230px, 25vw, 390px); }
+.case-art.portrait img { object-fit: cover; object-position: center top; }
+.case-art.long img { object-fit: cover; object-position: center top; }
+.case-art.plan img { object-fit: cover; object-position: center top; }
+.case-art.account img { background: #fff; }
+.case-art.space { height: auto; aspect-ratio: 16 / 10; }
+.case-art.space img { object-fit: cover; }
+.case-art.inset-photo img { transform: scale(1.3); }
+.case-art.catalog { height: clamp(230px, 25vw, 390px); background: #111114; }
+.case-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 12px; }
+.case-title h3 { font-size: 16px; font-weight: 500; line-height: 1.45; }
+.example figcaption > p { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.support { padding-block: 34px 38px; border-top: 1px solid var(--line); }
+.support > h2 { font-size: 23px; font-weight: 500; margin-bottom: 20px; }
+.support-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 38px; }
+.support h3 { color: var(--accent); font-size: 17px; font-weight: 500; }
+.support p { color: var(--muted); font-size: 15px; margin-top: 7px; }
+.support .support-price { color: #e0d9ec; }
+.page-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 30px; padding-block: 24px 42px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.page-footer p { max-width: 56em; }
+.page-footer a { color: var(--accent); white-space: nowrap; }
+dialog { width: min(94vw, 1500px); max-height: 94dvh; padding: 0; border: 1px solid #38323f; color: inherit; background: #08080a; }
+dialog::backdrop { background: #000d; }
+body:has(dialog[open]) { overflow: hidden; }
+.preview-heading { padding: 16px 22px; border-bottom: 1px solid var(--line); }
+.preview-heading h2 { font-weight: 500; font-size: 20px; }
+.preview-heading p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.preview-gallery { padding-bottom: 65px; }
+.preview-image { display: block; width: 100%; height: auto; margin: 0 auto 18px; }
+.close-preview { position: fixed; right: 22px; bottom: 20px; padding: 7px 16px; border: 1px solid #594775; border-radius: 100px; background: #08080a; color: #eee6ff; }
+@media (max-width: 1120px) {
+  .service { grid-template-columns: minmax(210px, .9fr) minmax(0, 2.2fr); gap: 24px; }
+  .service-prices > div { flex-wrap: wrap; gap: 0 14px; }
+  .case-art { height: 170px; }
+  .case-art.portrait, .case-art.product { height: 240px; }
+}
+@media (max-width: 830px) {
+  .hero, .service { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 14px; }
+  .hero p { max-width: 40em; }
+  .service-copy { max-width: 44em; }
+  .service-prices { max-width: 28em; }
+  .service-prices > div { flex-wrap: nowrap; }
+  .case-art { height: 190px; }
+  .case-art.portrait, .case-art.product { height: 280px; }
+  .support-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 540px) {
+  .page-header { align-items: start; padding-block: 16px; }
+  .page-header p { max-width: 9em; }
+  .page-header nav { gap: 16px; flex-shrink: 0; padding-top: 2px; }
+  .hero { padding-top: 30px; }
+  .hero p { font-size: 16px; }
+  .section-nav { gap: 1px 20px; margin-bottom: 20px; }
+  .service { padding-block: 26px; }
+  .examples { display: flex; overflow-x: auto; padding: 0 0 12px; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #584670 #151219; }
+  .example { flex: 0 0 76%; scroll-snap-align: start; }
+  .case-art { height: 190px; }
+  .case-art.portrait, .case-art.product { height: 320px; }
+  .service-prices > div { gap: 6px 14px; }
+  dialog { width: calc(100% - 20px); max-width: none; max-height: 95dvh; }
+}
+@media print {
+  :root { color-scheme: light; color: #16131b; background: #fff; }
+  .page-header nav, .section-nav, .page-footer a { display: none; }
+  .service { break-inside: avoid; }
+  .service h2, .support h3, .service-prices dd { color: #48326c; }
+  .service-intro, .service-includes, .service-note, .example figcaption > p, .support p, .page-footer { color: #39343e; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="page-header">
+    <p>服务概览</p>
+    <p class="page-meta">参考报价 · 按需求确认</p>
+  </header>
+  <main id="main">
+    <div class="hero"><h1>品牌视觉与内容服务概览</h1><p>从品牌形象、企业介绍，到活动传播与日常内容，提供按项目或月度协作的视觉与内容支持。</p></div>
+    <nav class="section-nav" aria-label="服务类别"><a href="#identity">品牌视觉</a><a href="#event">活动传播</a><a href="#publication">画册 / PPT</a><a href="#ip">人物 IP</a><a href="#monthly">企业月度</a><a href="#product">产品常新</a><a href="#exhibition">展会设计</a><a href="#space">展厅 / 文化空间</a><a href="#custom">周边定制</a></nav>
+    <p class="fee-note"><strong>资料整理与内容润色</strong>　资料整理与优化按对应设计服务费加收 10%；如项目涉及线下拍摄、产品拍摄或画册用途修图，可在同一项目中统筹安排，具体按拍摄与修图工作量核价。</p>
+    
+    <section class="service" id="identity" aria-labelledby="identity-title">
+      <div class="service-copy">
+        <h2 id="identity-title">品牌视觉设计</h2>
+        <p class="service-intro">把品牌的理念与气质，变成可识别、可延展的视觉系统。</p>
+        <p class="service-includes">Logo、字体、色彩、基础 VI 与应用延展</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>标志设计</dt><dd>¥2,000 / 个</dd></div><div><dt>基础 VI</dt><dd>¥5,000 / 套</dd></div><div><dt>基础 VI＋部分应用延展</dt><dd>¥8,000 / 套</dd></div><div><dt>完整视觉形象</dt><dd>¥12,000 / 套</dd></div><div><dt>小型品牌套组（标志＋基础 VI＋8项应用延展）</dt><dd>¥5,000 / 套</dd></div></dl>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art mark" type="button" data-preview aria-label="放大天后 TRHO"><img src="assets/display-marks/thro.png" alt="天后 TRHO" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/display-marks/thro.png" alt="天后 TRHO" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>天后 TRHO</h3></div><p>标志、视觉规范与品牌应用</p></figcaption></figure><figure class="example"><button class="case-art mark" type="button" data-preview aria-label="放大鼎彤私募基金"><img src="assets/display-marks/ding.png" alt="鼎彤私募基金" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/display-marks/ding.png" alt="鼎彤私募基金" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>鼎彤私募基金</h3></div><p>标志与品牌形象</p></figcaption></figure><figure class="example"><button class="case-art mark" type="button" data-preview aria-label="放大城建能源"><img src="assets/display-marks/chengjian.png" alt="城建能源" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/display-marks/chengjian.png" alt="城建能源" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>城建能源</h3></div><p>企业标志与形象延展</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="event" aria-labelledby="event-title">
+      <div class="service-copy">
+        <h2 id="event-title">活动视觉设计</h2>
+        <p class="service-intro">围绕一个活动主题，统一宣传画面与现场物料。</p>
+        <p class="service-includes">主 KV、系列海报、PPT、大屏与现场导视</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>活动主视觉</dt><dd>¥1,500 / 张</dd></div><div><dt>宣传海报</dt><dd>¥600 / 张</dd></div><div><dt>现场小物料</dt><dd>¥100–400 / 项</dd></div></dl>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art poster" type="button" data-preview aria-label="放大狮子计划巡回活动"><img src="assets/abcde/83cd4ed167b8a.jpg" alt="狮子计划巡回活动" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/87bdcd391230f.jpg" alt="狮子计划巡回活动" loading="lazy" decoding="async"><img class="preview-image" src="assets/abcde/89ca89cf6deb4.jpg" alt="狮子计划巡回活动" loading="lazy" decoding="async"><img class="preview-image" src="assets/abcde/9b226f21eb14b.jpg" alt="狮子计划巡回活动" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>狮子计划巡回活动</h3></div><p>王猫活动同系列海报与传播延展</p></figcaption></figure><figure class="example"><button class="case-art poster" type="button" data-preview aria-label="放大生而为人大课"><img src="assets/abcde/70fbd683d86fd.jpg" alt="生而为人大课" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/70fbd683d86fd.jpg" alt="生而为人大课" loading="lazy" decoding="async"><img class="preview-image" src="assets/abcde/2869481101428.jpg" alt="生而为人大课" loading="lazy" decoding="async"><img class="preview-image" src="assets/abcde/686f9d643f1fa.jpg" alt="生而为人大课" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>生而为人大课</h3></div><p>自己人春晚同系列海报与活动传播</p></figcaption></figure><figure class="example"><button class="case-art " type="button" data-preview aria-label="放大光辉岁月"><img src="assets/abcde/5482957514083.jpg" alt="光辉岁月" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/5482957514083.jpg" alt="光辉岁月" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>光辉岁月</h3></div><p>跨年活动与现场应用</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="publication" aria-labelledby="publication-title">
+      <div class="service-copy">
+        <h2 id="publication-title">画册、折页与 PPT 设计</h2>
+        <p class="service-intro">把企业资料、产品信息和宣传内容整理成可阅读、可传播、可印刷的视觉成品。</p>
+        <p class="service-includes">企业画册、折页、封面与内页、品牌介绍 PPT、资料整理与版式设计</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>企业画册内页设计</dt><dd>¥200 / P</dd></div><div><dt>画册 / 折页封面设计</dt><dd>¥500 起</dd></div><div><dt>PPT 设计</dt><dd>¥80–120 / 页</dd></div><div><dt>画册、折页与海报系列打包</dt><dd>按具体内容量与设计要求报价</dd></div></dl><p class="service-note">报价根据具体内容量与设计要求核定；可包含必要的线下拍摄、产品拍摄与使用图修图。</p>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art " type="button" data-preview aria-label="放大YOHO 英文画册"><img src="assets/abcde/d83bdc8311d43.jpg" alt="YOHO 英文画册" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/d83bdc8311d43.jpg" alt="YOHO 英文画册" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>YOHO 英文画册</h3></div><p>企业与产品介绍</p></figcaption></figure><figure class="example"><button class="case-art " type="button" data-preview aria-label="放大人和画册"><img src="assets/abcde/989536878ba5c.jpg" alt="人和画册" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/989536878ba5c.jpg" alt="人和画册" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>人和画册</h3></div><p>企业内容与整册编排</p></figcaption></figure><figure class="example"><button class="case-art " type="button" data-preview aria-label="放大OMECH 家居香氛"><img src="assets/abcde/d4dd67bec5ad9.jpg" alt="OMECH 家居香氛" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/d4dd67bec5ad9.jpg" alt="OMECH 家居香氛" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>OMECH 家居香氛</h3></div><p>品牌介绍 PPT</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="ip" aria-labelledby="ip-title">
+      <div class="service-copy">
+        <h2 id="ip-title">人物 IP 与课程传播</h2>
+        <p class="service-intro">让人物的专业、课程与活动，呈现出连贯的视觉表达。</p>
+        <p class="service-includes">人物海报、课程海报、发售长图与系列内容</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>人物海报</dt><dd>¥600 / 张</dd></div><div><dt>同风格人物延展</dt><dd>¥150 起 / 张</dd></div><div><dt>长海报</dt><dd>¥800 / 张</dd></div></dl>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art portrait" type="button" data-preview aria-label="放大王猫"><img src="assets/abcde/87bdcd391230f.jpg" alt="王猫" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/87bdcd391230f.jpg" alt="王猫" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>王猫</h3></div><p>人物与活动系列</p></figcaption></figure><figure class="example"><button class="case-art portrait" type="button" data-preview aria-label="放大自己人春晚"><img src="assets/service-intro/huang-newyear.jpg" alt="自己人春晚" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/huang-newyear.jpg" alt="自己人春晚" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>自己人春晚</h3></div><p>新个体创业学社 · 新春活动传播</p></figcaption></figure><figure class="example"><button class="case-art portrait" type="button" data-preview aria-label="放大小白老师"><img src="assets/abcde/313ad10ed8136.jpg" alt="小白老师" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/abcde/313ad10ed8136.jpg" alt="小白老师" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>小白老师</h3></div><p>人物海报与课程传播</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="monthly" aria-labelledby="monthly-title">
+      <div class="service-copy">
+        <h2 id="monthly-title">企业品牌与内容月度服务</h2>
+        <p class="service-intro">从真实业务里找内容，持续做好公众号与日常传播，积累品牌形象。</p>
+        <p class="service-includes">品牌价值梳理、选题规划、重点图文、日常视觉与月度复盘</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>基础档</dt><dd>¥3,000 / 月</dd></div><div><dt>标准档</dt><dd>¥4,000 / 月</dd></div><div><dt>深度档</dt><dd>¥5,000 / 月</dd></div><div><dt>公众号 / 服务号基础搭建</dt><dd>¥2,000 / 次</dd></div></dl><p class="service-note">按纽瑞格原始三档报价：每月 2 篇长图文；短图文 2 / 4 / 6 组；日常支持 2 / 3 / 5 项，按档位递增。</p>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art account" type="button" data-preview aria-label="放大纽瑞格"><img src="assets/service-intro/nrg-avatar-circle.jpg" alt="纽瑞格" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/nrg-avatar-circle.jpg" alt="纽瑞格" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>纽瑞格</h3></div><p></p></figcaption></figure><figure class="example"><button class="case-art account" type="button" data-preview aria-label="放大拾玖渡"><img src="assets/service-intro/shijiudu-avatar-circle.jpg" alt="拾玖渡" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/shijiudu-avatar-circle.jpg" alt="拾玖渡" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>拾玖渡</h3></div><p></p></figcaption></figure><figure class="example"><button class="case-art account" type="button" data-preview aria-label="放大张飞牛肉"><img src="assets/service-intro/zhangfei-avatar-circle.jpg" alt="张飞牛肉" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/zhangfei-avatar-circle.jpg" alt="张飞牛肉" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>张飞牛肉</h3></div><p></p></figcaption></figure><figure class="example"><button class="case-art account" type="button" data-preview aria-label="放大安姆科"><img src="assets/service-intro/amcor-avatar-circle.jpg" alt="安姆科" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/amcor-avatar-circle.jpg" alt="安姆科" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>安姆科</h3></div><p></p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="product" aria-labelledby="product-title">
+      <div class="service-copy">
+        <h2 id="product-title">产品常新服务</h2>
+        <p class="service-intro">产品场景视觉定制与月度运营视觉托管。</p>
+        <p class="service-includes">场景定制：产品场景图、产品细节图、使用状态图
+月度运营视觉托管：内容规划、产品／活动海报、朋友圈配图与产品修图</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>场景定制</dt><dd>¥1,200 起 / 次</dd></div><div><dt>月度运营视觉托管</dt><dd>¥1,500 起 / 月</dd></div></dl><p class="service-note">具体按产品数量、主题、内容容量与服务范围核价。</p>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art product" type="button" data-preview aria-label="放大张飞牛肉 · 五香牛肉干"><img src="assets/service-intro/beef-jerky.jpg" alt="张飞牛肉 · 五香牛肉干" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/beef-jerky.jpg" alt="张飞牛肉 · 五香牛肉干" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>张飞牛肉 · 五香牛肉干</h3></div><p>产品细节与质感呈现</p></figcaption></figure><figure class="example"><button class="case-art product" type="button" data-preview aria-label="放大张飞牛肉 · 灯影牛肉丝"><img src="assets/service-intro/beef-slices.jpg" alt="张飞牛肉 · 灯影牛肉丝" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/beef-slices.jpg" alt="张飞牛肉 · 灯影牛肉丝" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>张飞牛肉 · 灯影牛肉丝</h3></div><p>产品包装与使用场景</p></figcaption></figure><figure class="example"><button class="case-art product" type="button" data-preview aria-label="放大张飞牛肉 · 手磨豆干"><img src="assets/service-intro/tofu.jpg" alt="张飞牛肉 · 手磨豆干" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/tofu.jpg" alt="张飞牛肉 · 手磨豆干" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>张飞牛肉 · 手磨豆干</h3></div><p>同一品牌下的不同产品</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="exhibition" aria-labelledby="exhibition-title">
+      <div class="service-copy">
+        <h2 id="exhibition-title">展会设计</h2>
+        <p class="service-intro">把展会主题延展到展位与现场的各类视觉画面。</p>
+        <p class="service-includes">展会主视觉、展位画面、现场导视与宣传物料</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>展会设计</dt><dd>按项目报价</dd></div></dl>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大BRIBRILLIANT 展位"><img src="assets/service-intro/space-and-production/bribrilliant-booth.png" alt="BRIBRILLIANT 展位" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/bribrilliant-booth.png" alt="BRIBRILLIANT 展位" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>BRIBRILLIANT 展位</h3></div><p>品牌展位与现场视觉</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大技能能手荣誉堂"><img src="assets/service-intro/space-and-production/honor-exhibition.png" alt="技能能手荣誉堂" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/honor-exhibition.png" alt="技能能手荣誉堂" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>技能能手荣誉堂</h3></div><p>主题展览与展示画面</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="space" aria-labelledby="space-title">
+      <div class="service-copy">
+        <h2 id="space-title">展厅与文化空间设计</h2>
+        <p class="service-intro">把企业理念与文化内容，转化为空间中的视觉表达。</p>
+        <p class="service-includes">文化内容梳理、文化墙、主题展示与空间导视</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>展厅与文化空间设计</dt><dd>按项目报价</dd></div></dl>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art space inset-photo" type="button" data-preview aria-label="放大静海主题展厅"><img src="assets/service-intro/space-and-production/jinghai-14.jpg" alt="静海主题展厅" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/jinghai-05-01.jpg" alt="静海主题展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/jinghai-09.jpg" alt="静海主题展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/jinghai-14.jpg" alt="静海主题展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/jinghai-36.jpg" alt="静海主题展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/jinghai-37.jpg" alt="静海主题展厅" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>静海主题展厅</h3></div><p>主题叙事与展厅视觉</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大工业主题展示空间"><img src="assets/service-intro/space-and-production/industry-03.jpg" alt="工业主题展示空间" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/industry-03.jpg" alt="工业主题展示空间" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/industry-04.jpg" alt="工业主题展示空间" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/industry-05.jpg" alt="工业主题展示空间" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/industry-10.jpg" alt="工业主题展示空间" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>工业主题展示空间</h3></div><p>内容架构与空间展示</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大院校文化展厅"><img src="assets/service-intro/space-and-production/school-1.jpg" alt="院校文化展厅" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/school-1.jpg" alt="院校文化展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/school-2.jpg" alt="院校文化展厅" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>院校文化展厅</h3></div><p>校史、成果与文化表达</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大茶马古道主题展厅"><img src="assets/service-intro/space-and-production/tea-route-01.png" alt="茶马古道主题展厅" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/tea-route-01.png" alt="茶马古道主题展厅" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/tea-route-02.png" alt="茶马古道主题展厅" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>茶马古道主题展厅</h3></div><p>主题内容与展陈视觉</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大天津商业文化展示"><img src="assets/service-intro/space-and-production/commerce-1.jpg" alt="天津商业文化展示" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/commerce-1.jpg" alt="天津商业文化展示" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/commerce-2.jpg" alt="天津商业文化展示" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>天津商业文化展示</h3></div><p>商业历史与文化内容</p></figcaption></figure><figure class="example"><button class="case-art space" type="button" data-preview aria-label="放大工业文化空间"><img src="assets/service-intro/space-and-production/industrial-history-09.jpg" alt="工业文化空间" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/industrial-history-09.jpg" alt="工业文化空间" loading="lazy" decoding="async"><img class="preview-image" src="assets/service-intro/space-and-production/industrial-history-10.jpg" alt="工业文化空间" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>工业文化空间</h3></div><p>历史脉络与空间视觉</p></figcaption></figure></div></div>
+    </section>
+    <section class="service" id="custom" aria-labelledby="custom-title">
+      <div class="service-copy">
+        <h2 id="custom-title">奖杯奖牌与周边定制</h2>
+        <p class="service-intro">从少量优选款开始，先看效果，再按品牌与活动需求继续扩展。</p>
+        <p class="service-includes">奖杯、奖牌、授权牌、标牌与纪念品的选款、视觉定制与制作对接</p>
+        <dl class="service-prices" aria-label="参考报价"><div><dt>设计与定制制作</dt><dd>按规格、材质、数量与交付时间报价</dd></div></dl><p class="service-note">三款均为通用效果图示意，已去除真实品牌信息；正式定制时可替换为客户 Logo、姓名、奖项名称与企业信息。天津本地现货可优先匹配，具体以库存、文字内容与打样确认。</p>
+      </div>
+      <div class="service-examples"><div class="examples"><figure class="example"><button class="case-art catalog" type="button" data-preview aria-label="放大飘带水晶星 · 红色效果图"><img src="assets/service-intro/space-and-production/trophy-red-dark.png" alt="飘带水晶星 · 红色效果图" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/trophy-red-dark.png" alt="飘带水晶星 · 红色效果图" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>飘带水晶星 · 红色效果图</h3></div><p>通用示意：可替换 LOGO、姓名与活动名称</p></figcaption></figure><figure class="example"><button class="case-art catalog" type="button" data-preview aria-label="放大圆牌金色底座 · 黑金效果图"><img src="assets/service-intro/space-and-production/trophy-medallion-dark.png" alt="圆牌金色底座 · 黑金效果图" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/trophy-medallion-dark.png" alt="圆牌金色底座 · 黑金效果图" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>圆牌金色底座 · 黑金效果图</h3></div><p>通用示意：适合荣誉、团队与纪念类奖项</p></figcaption></figure><figure class="example"><button class="case-art catalog" type="button" data-preview aria-label="放大黑金羽翼奖座 · 效果图"><img src="assets/service-intro/space-and-production/trophy-wing-dark.png" alt="黑金羽翼奖座 · 效果图" loading="lazy" decoding="async"></button><template class="gallery-source"><img class="preview-image" src="assets/service-intro/space-and-production/trophy-wing-dark.png" alt="黑金羽翼奖座 · 效果图" loading="lazy" decoding="async"></template><figcaption><div class="case-title"><h3>黑金羽翼奖座 · 效果图</h3></div><p>通用示意：适合年度表彰与团队奖项</p></figcaption></figure></div></div>
+    </section>
+    <section class="support" id="support" aria-labelledby="support-title">
+      <h2 id="support-title">配套支持</h2><div class="support-grid"><section><h3>公众号 / 服务号搭建</h3><p>协助准备注册与认证资料，配置头像、简介、菜单、栏目与基础图文样式。</p><p class="support-price">基础搭建 ¥2,000 / 次；平台审核费用按实际另计。</p></section><section><h3>资料整理与内容润色</h3><p>适用于公众号、海报、画册、折页、PPT 与产品视觉项目，包含资料整理与优化；根据项目需要，可安排线下拍摄、产品拍摄、选片与使用图修图精修。</p><p class="support-price">按对应设计服务费加收 10%。</p></section><section><h3>印刷制作</h3><p>宣传册、折页及其他印刷品，可配合完成材质选择与印刷对接。</p><p class="support-price">根据尺寸、页数、纸张克重、材质工艺及单次印量单独报价。</p></section><section><h3>空间施工</h3><p>配合展厅、文化空间与展会设计，对接制作安装与现场落地。</p><p class="support-price">根据实际材质、制作面积、结构工艺及现场条件面议。</p></section></div>
+    </section>
+  </main>
+  <footer class="page-footer"><p>设计费按数量、复杂程度与修改范围核定；同系列批量项目可按总量报价。印刷、施工及定制制作均按实际规格单独核价。</p></footer>
+</div>
+<dialog id="case-preview" aria-labelledby="preview-title">
+  <header class="preview-heading"><h2 id="preview-title"></h2><p></p></header>
+  <div class="preview-gallery"></div>
+  <button class="close-preview" type="button">返回</button>
+</dialog>
+<script>
+const preview = document.querySelector('#case-preview');
+let lastTrigger;
+document.addEventListener('click', event => {
+  const trigger = event.target.closest('[data-preview]');
+  if (!trigger) return;
+  lastTrigger = trigger;
+  const figure = trigger.closest('figure');
+  const caption = figure.querySelector('figcaption');
+  preview.querySelector('h2').textContent = caption.querySelector('h3').textContent;
+  preview.querySelector('.preview-heading p').textContent = caption.querySelector('p').textContent;
+  const gallery = preview.querySelector('.preview-gallery');
+  gallery.replaceChildren(figure.querySelector('template').content.cloneNode(true));
+  gallery.querySelector('img').loading = 'eager';
+  preview.showModal();
+  preview.scrollTop = 0;
+});
+preview.querySelector('button').addEventListener('click', () => preview.close());
+preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
+preview.addEventListener('close', () => { if (lastTrigger?.isConnected) lastTrigger.focus({preventScroll: true}); });
+</script>
+</body>
+</html>

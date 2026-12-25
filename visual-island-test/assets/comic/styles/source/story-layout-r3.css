@@ -1,0 +1,30 @@
+/* Additive reflow: no illustration stretching, clipping of text or overlay on faces. */
+.reflow-r3 .cover{min-height:240px;padding:44px 42px 38px}
+.reflow-r3 .cover:after{display:none}
+.reflow-r3 .cover h1{font-size:48px;line-height:1.25;letter-spacing:0}
+.reflow-r3 .deck{font-size:24px}
+.story-unit{position:relative;margin:0 0 24px;background:var(--paper);break-inside:avoid}
+.frame-art{display:block;width:750px;height:auto}
+.copy-zone{padding:20px 28px 26px;display:flex;justify-content:flex-start;gap:22px;background:var(--paper)}
+.story-unit:nth-of-type(even) .copy-zone:not(.multi){justify-content:flex-end}
+.flow-copy{position:relative;flex:0 1 auto;max-width:620px;width:max-content;padding:18px 24px;border:var(--cardBorder);border-radius:var(--radius);background:var(--card);box-shadow:var(--shadow);color:var(--ink)}
+.flow-copy strong{display:block;font-size:22px;line-height:1.4;color:var(--accent);margin-bottom:8px}
+.flow-copy p{font-size:29px;font-weight:650;line-height:1.6;margin:0;overflow-wrap:break-word;text-wrap:pretty}
+.multi{flex-wrap:wrap;align-items:flex-start}
+.multi .flow-copy{flex:1 1 310px;max-width:100%}
+.flow-copy.speech{border-radius:30px;background:#fff}
+.flow-copy.speech:before{content:'';position:absolute;left:var(--tail-x,36px);top:-9px;width:16px;height:16px;transform:rotate(45deg);background:#fff;border-left:var(--cardBorder);border-top:var(--cardBorder)}
+.flow-copy.voice-over:before{display:none}
+.p01 .flow-copy{box-shadow:5px 5px 0 #d58b67}
+.p02 .flow-copy{box-shadow:none}
+.p02 .flow-copy p{font-weight:550}
+.p04 .flow-copy{border-width:0 0 0 4px;padding:8px 20px;background:transparent;box-shadow:none}
+.p04 .copy-zone{padding-top:20px;padding-bottom:22px;border-bottom:1px solid #a49a8d}
+.p05 .copy-zone{background:#f8e8bd}
+.p05 .flow-copy{box-shadow:5px 5px 0 #ef4d2f}
+.p05 .flow-copy:nth-child(even){background:#ef4d2f;color:#fff8dc;border-color:#ffe34c;box-shadow:5px 5px 0 #0d47a1}
+.p05 .flow-copy:nth-child(even) strong{color:#ffe34c}
+.p06 .flow-copy{box-shadow:5px 5px 0 #9c4f34}
+.reflow-r3 .bridge{padding:28px 40px 32px;margin:6px 0 24px}
+.reflow-r3 .bridge p{font-size:30px;margin:0}
+.reflow-r3 .closing{padding:34px 40px 40px}

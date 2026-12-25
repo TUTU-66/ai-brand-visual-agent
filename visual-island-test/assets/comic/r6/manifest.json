@@ -1,0 +1,193 @@
+{
+  "version": "r6",
+  "width": 750,
+  "mode": "offline-generated-case-not-user-result",
+  "styles": [
+    {
+      "id": "p01",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1659
+      },
+      "sample": "assets/comic/r6/p01/preview-750.webp",
+      "thumbnail": "assets/comic/styles/p01/sample-390.png",
+      "previewBytes": 143728,
+      "thumbBytes": 126207,
+      "sourceBytes": 2017927,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p01/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 905,
+          "bytes": 80100
+        },
+        {
+          "src": "assets/comic/r6/p01/segment-02.webp",
+          "sourceY": 905,
+          "sourceEnd": 1659,
+          "bytes": 64748
+        }
+      ],
+      "cutPolicy": "two-plus-two-complete-scenes"
+    },
+    {
+      "id": "p02",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1849
+      },
+      "sample": "assets/comic/r6/p02/preview-750.webp",
+      "thumbnail": "assets/comic/styles/p02/sample-390.png",
+      "previewBytes": 319400,
+      "thumbBytes": 207810,
+      "sourceBytes": 2813227,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p02/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 1014,
+          "bytes": 173218
+        },
+        {
+          "src": "assets/comic/r6/p02/segment-02.webp",
+          "sourceY": 1014,
+          "sourceEnd": 1849,
+          "bytes": 143870
+        }
+      ],
+      "cutPolicy": "two-plus-two-complete-scenes",
+      "revision": "r7-title-outside",
+      "compositionSource": "evidence/comic-strip-012/r7-title-style-20261015/p02-title-outside-native.png",
+      "preservedOriginal": "assets/comic/r6/p02/original.png"
+    },
+    {
+      "id": "p03",
+      "sourceDimensions": {
+        "width": 750,
+        "height": 3994
+      },
+      "sample": "assets/comic/r6/p03/preview-750.webp",
+      "thumbnail": "assets/comic/calibration/long-strip-v1/curious-cat-toolhouse-390.png",
+      "previewBytes": 955130,
+      "thumbBytes": 592777,
+      "sourceBytes": 5532572,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p03/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 1369,
+          "bytes": 319692
+        },
+        {
+          "src": "assets/comic/r6/p03/segment-02.webp",
+          "sourceY": 1369,
+          "sourceEnd": 2681,
+          "bytes": 342048
+        },
+        {
+          "src": "assets/comic/r6/p03/segment-03.webp",
+          "sourceY": 2681,
+          "sourceEnd": 3994,
+          "bytes": 299294
+        }
+      ],
+      "cutPolicy": "three-complete-chapters"
+    },
+    {
+      "id": "p04",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1659
+      },
+      "sample": "assets/comic/r6/p04/preview-750.webp",
+      "thumbnail": "assets/comic/styles/p04/sample-390.png",
+      "previewBytes": 378096,
+      "thumbBytes": 233703,
+      "sourceBytes": 3339476,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p04/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 895,
+          "bytes": 192544
+        },
+        {
+          "src": "assets/comic/r6/p04/segment-02.webp",
+          "sourceY": 895,
+          "sourceEnd": 1659,
+          "bytes": 180556
+        }
+      ],
+      "cutPolicy": "two-plus-two-complete-scenes"
+    },
+    {
+      "id": "p05",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1659
+      },
+      "sample": "assets/comic/r6/p05/preview-750.webp",
+      "thumbnail": "assets/comic/styles/p05/sample-390.png",
+      "previewBytes": 489846,
+      "thumbBytes": 215548,
+      "sourceBytes": 3663975,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p05/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 1659,
+          "bytes": 489846
+        }
+      ],
+      "cutPolicy": "slanted-connected-scenes-kept-whole"
+    },
+    {
+      "id": "p06",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1659
+      },
+      "sample": "assets/comic/r6/p06/preview-750.webp",
+      "thumbnail": "assets/comic/styles/p06/sample-390.png",
+      "previewBytes": 428848,
+      "thumbBytes": 203946,
+      "sourceBytes": 3522670,
+      "segments": [
+        {
+          "src": "assets/comic/r6/p06/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 867,
+          "bytes": 217972
+        },
+        {
+          "src": "assets/comic/r6/p06/segment-02.webp",
+          "sourceY": 867,
+          "sourceEnd": 1659,
+          "bytes": 210556
+        }
+      ],
+      "cutPolicy": "two-plus-two-complete-scenes"
+    },
+    {
+      "id": "test",
+      "sourceDimensions": {
+        "width": 948,
+        "height": 1659
+      },
+      "sample": "assets/comic/r6/test/preview-750.webp",
+      "thumbnail": null,
+      "previewBytes": 349520,
+      "thumbBytes": null,
+      "sourceBytes": 2939139,
+      "segments": [
+        {
+          "src": "assets/comic/r6/test/segment-01.webp",
+          "sourceY": 0,
+          "sourceEnd": 1659,
+          "bytes": 349520
+        }
+      ],
+      "cutPolicy": "two-plus-two-complete-scenes"
+    }
+  ]
+}

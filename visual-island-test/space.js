@@ -85,8 +85,8 @@ function render(user){
   const rawTier=user.membership?.tier||'free';
   const tier=['pro','max'].includes(rawTier)?rawTier:'free';
   const displayTier=tier[0].toUpperCase()+tier.slice(1);
-  $('#tierBadge').textContent=`${displayTier} 成员`;
-  $('#upgradeAction').textContent=tier==='free'?'升级会员':'查看会员';
+  $('#tierBadge').textContent=user.membership?.betaAccess?'内测成员':`${displayTier} 成员`;
+  $('#upgradeAction').textContent=user.membership?.betaAccess?'内测说明':tier==='free'?'升级会员':'查看会员';
 
   const primaryIdentity=user.identities?.[0];
   const identityText=primaryIdentity?`${providerName(primaryIdentity.provider)} ${primaryIdentity.label}`:'已登录账户';
@@ -117,18 +117,18 @@ async function load(){
     const user=await window.PlatformAccount.currentUser();
     const data={authenticated:!!user,user};
     if(!data.authenticated||!data.user){
-      location.replace('/ai-brand-visual-agent/visual-island-test/login.html?returnTo=/ai-brand-visual-agent/visual-island-test/space.html');
+      location.replace('/login.html?returnTo=/space.html');
       return;
     }
     render(data.user);
   }catch{
-    location.replace('/ai-brand-visual-agent/visual-island-test/login.html?returnTo=/ai-brand-visual-agent/visual-island-test/space.html');
+    location.replace('/login.html?returnTo=/space.html');
   }
 }
 
 $('#logout').addEventListener('click',async()=>{
   try{await api('/api/logout',{method:'POST',body:'{}'});}
-  finally{window.PlatformAccount.notifyChanged();location.replace('/ai-brand-visual-agent/visual-island-test/index.html');}
+  finally{window.PlatformAccount.notifyChanged();location.replace('/index.html');}
 });
 
 $('#profileForm').addEventListener('submit',async event=>{

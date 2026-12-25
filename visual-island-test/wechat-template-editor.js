@@ -12,7 +12,7 @@ loadStatus('loading','正在读取模板与项目…');let rev,session;try{rev=J
 
 const direct=params.get('download')==='1',root='assets/wechat-templates/'+ID+'/',form=$('#settingsForm'),frame=$('#articleFrame'),panel=$('#settingsPanel'),panelHome={parent:$('#settingsPanel').parentNode,next:$('#settingsPanel').nextSibling},palettes=entry.palettes,colorKeys=['primary','soft','emphasis','paper'];let R;
 try{R=entry.engine==='beige'?window.BeigeRenderer:window.TemplateRenderer.create(await resourceText(root+'template-data.json?v=visual-restore-019').then(JSON.parse))}catch(e){loadError(e);return}
-document.title=entry.name+' · 微调｜梦玉的能力网站';$('.page-name b').textContent=entry.name;frame.title=entry.name+'完整文章';
+document.title=entry.name+' · 微调｜OPC能力岛';$('.page-name b').textContent=entry.name;frame.title=entry.name+'完整文章';
 if(ID==='mengyu-purple-editorial'){const sw=form.elements.namedItem('subtitle');sw.disabled=true;sw.closest('label').querySelector('span').textContent='本模板无独立副标题'}
 for(const [key,values]of [['titleSize',[R.defaults.titleSize-2,R.defaults.titleSize,R.defaults.titleSize+2]],['headingSize',[R.defaults.headingSize-2,R.defaults.headingSize,R.defaults.headingSize+2]],['titleWeight',[...new Set([400,600,R.defaults.titleWeight])].sort()]]){const g=form.querySelector('[data-setting="'+key+'"]');g.innerHTML=values.map(v=>'<button type="button" data-value="'+v+'">'+(key==='titleWeight'?({400:'常规',500:'中等',600:'稍重',700:'粗体',800:'厚重'}[v]||v):v)+(v===R.defaults[key]?'<small>原样</small>':'')+'</button>').join('')}
 $('.palette-presets').innerHTML=Object.entries(palettes).map(([id,p])=>'<button type="button" data-palette="'+id+'" aria-pressed="false"><i>'+p.colors.map(c=>'<span style="background:'+c+'"></span>').join('')+'</i><span>'+p.name+'</span></button>').join('');

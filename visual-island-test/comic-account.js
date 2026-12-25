@@ -20,7 +20,7 @@
   function restore(data) { const ok=mod.restoreProject(data);window.syncComicRole?.();return ok; }
   function showUser(user=null) {
     const avatar=document.querySelector('#toolAvatar');
-    if(user){avatar.hidden=false;account.paintAvatar(avatar,user);document.querySelector('#comicTier').textContent=({free:'Free',pro:'Pro',max:'Max'})[user.membership?.tier]||'Free';document.querySelector('#comicUpgrade').textContent=user.membership?.canExport?'会员详情':'升级会员';document.querySelector('#comicExportNote').textContent=user.membership?.canExport?'会员有效期内可下载、导出':'Free 可体验和保存；下载、导出需升级';}
+    if(user){avatar.hidden=false;account.paintAvatar(avatar,user);document.querySelector('#comicTier').textContent=({free:'Free',pro:'Pro',max:'Max'})[user.membership?.tier]||'Free';document.querySelector('#comicUpgrade').textContent=user.membership?.betaAccess?'内测说明':user.membership?.canExport?'会员详情':'升级会员';document.querySelector('#comicExportNote').textContent=user.membership?.betaAccess?'内测期间，登录后可下载、导出':user.membership?.canExport?'会员有效期内可下载、导出':'Free 可体验和保存；下载、导出需升级';}
     else{avatar.hidden=true;document.querySelector('#comicTier').textContent='试用';document.querySelector('#comicUpgrade').textContent='查看会员';document.querySelector('#comicExportNote').textContent='可在线体验和保存本机草稿；下载、导出需登录并开通 Pro / Max';}
   }
   async function refresh({initialVisit=false}={}) {

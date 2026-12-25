@@ -1,9 +1,0 @@
-﻿{
-    "version":  "stage-052",
-    "wechatExportReady":  true,
-    "login":  "password-only",
-    "packageAudit":  "25/25-local",
-    "membership":  "manual",
-    "mode":  "github-with-server-api",
-    "apiOrigin":  "https://124.220.229.39"
-}

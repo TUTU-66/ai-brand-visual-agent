@@ -20,3 +20,18 @@ main{width:min(1680px,calc(100% - 64px));margin:0 auto;padding:70px 0 52px}.memb
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}@media(max-width:980px){.plan-grid{grid-template-columns:1fr}.plan-card{min-height:0}.plan-top{min-height:0}.same-rights{grid-template-columns:1fr;gap:8px}.same-rights strong{margin-bottom:5px}}@media(max-width:620px){.member-header,main,.member-footer{width:calc(100% - 32px)}.member-header{height:66px}.member-brand{font-size:14px}.member-header nav{gap:6px}.member-header nav a{min-height:38px;padding:0 11px;font-size:12px}.member-header nav a:first-child{display:none}main{padding:47px 0 38px}.member-intro{margin-bottom:30px}.member-intro h1{font-size:38px}.member-intro>p:last-child{font-size:14px}.plan-grid{gap:14px}.plan-card{padding:27px 22px 25px;border-radius:19px}.plan-name{font-size:26px}.plan-price strong{font-size:42px}.plan-price span{font-size:18px}.plan-action{margin-bottom:25px}.same-rights{padding:20px;border-radius:15px}.member-footer{min-height:68px}.upgrade-dialog{padding:28px 22px 23px}.upgrade-dialog[open]{grid-template-columns:1fr;gap:18px}.dialog-copy h2{font-size:26px}.qr-frame{grid-column:1;grid-row:auto;width:min(240px,100%);margin:auto}.qr-note{grid-column:1}.dialog-done{grid-column:1;width:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 @media(max-width:620px){.membership-page.editorial-home{padding-top:64px}}
+
+
+/* CTRL-069: reversible friends-beta state; pricing remains in source and is
+   restored automatically when BETA_FREE_DOWNLOADS is switched off. */
+.membership-loading main{visibility:hidden}
+body.beta-free-downloads .plan-grid,
+body.beta-free-downloads .same-rights,
+body.beta-free-downloads .member-terms,
+body.beta-free-downloads #upgradeDialog{display:none!important}
+.beta-access-card{max-width:760px;margin:0 auto;padding:42px;border:1px solid #d9cfee;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f5efff 100%);box-shadow:0 24px 70px rgba(96,57,155,.12);text-align:center}
+.beta-access-card h2{margin:10px 0 16px;font-size:clamp(28px,4vw,44px);line-height:1.15;color:#2a2035}
+.beta-access-card>p:not(.eyebrow){max-width:590px;margin:0 auto 25px;color:#665d70;line-height:1.85}
+.beta-access-action{display:inline-flex;min-height:48px;padding:0 25px;align-items:center;justify-content:center;border-radius:999px;background:#7140b8;color:#fff;text-decoration:none;font-weight:700}
+.beta-access-card small{display:block;margin-top:14px;color:#8b8193}
+@media(max-width:620px){.beta-access-card{padding:32px 22px;border-radius:20px}.beta-access-action{width:100%}}
