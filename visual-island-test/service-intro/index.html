@@ -82,7 +82,8 @@ body:has(dialog[open]) { overflow: hidden; }
 .preview-heading { padding: 16px 22px; border-bottom: 1px solid var(--line); }
 .preview-heading h2 { font-weight: 500; font-size: 20px; }
 .preview-heading p { color: var(--muted); font-size: 15px; margin-top: 4px; }
-.preview-gallery { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 22px 65px; }`r`n.preview-image { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(94dvh - 150px); object-fit: contain; margin: 0 auto; }
+.preview-gallery { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 18px 22px 65px; }
+.preview-image { display: block; width: auto; max-width: 100%; height: auto; max-height: calc(94dvh - 150px); object-fit: contain; margin: 0 auto; }
 .close-preview { position: fixed; right: 22px; bottom: 20px; padding: 7px 16px; border: 1px solid #594775; border-radius: 100px; background: #08080a; color: #eee6ff; }
 @media (max-width: 1120px) {
   .service { grid-template-columns: minmax(210px, .9fr) minmax(0, 2.2fr); gap: 24px; }
@@ -252,4 +253,5 @@ preview.addEventListener('close', () => { if (lastTrigger?.isConnected) lastTrig
 </script>
 </body>
 </html>
+
 
